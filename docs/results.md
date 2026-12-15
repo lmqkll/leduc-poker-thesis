@@ -45,7 +45,7 @@ In the tournament ranking, each opponent gets equal weight and self-play is excl
 
 ![Mean payoff against the other tournament entrants](images/tournament_mean_pairwise_payoff.png)
 
-In the population simulation, a strategy faces common opponents more often. As the mix changed, CFR overtook M0 in the first two seeds and retained the lead in the third. The simulation inherits sampling error from the same tournament payoffs, so the two rankings offer different views of the same evidence.
+In the population simulation, a strategy faces common opponents more often. As the mix changed, CFR overtook M0 in the first two seeds and retained the lead in the third. The simulation reuses the estimated tournament payoffs, so it inherits their sampling error.
 
 ![Payoff and survival ranks reverse for the leading pair in two seeds](images/payoff_survival_rank_divergence.png)
 

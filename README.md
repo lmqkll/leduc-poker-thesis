@@ -18,7 +18,7 @@ python replay.py
 
 [replay.py](replay.py) starts from three archived tournament payoff matrices. It recalculates how common each strategy becomes over 10,000 population updates and checks the results against the archived measurements. You can run it without OpenSpiel or training checkpoints.
 
-For example, in the seed 101 results, look for the M0 row. The last two columns show when its population share first fell below 1%. With the lower training budget that happened at update 7, and with the higher budget at update 19.
+For example, in the seed 101 results, look for the M0 row. The last column shows when its population share first fell below 1%. The entry `7 -> 19` means update 7 at the lower budget and update 19 at the higher budget.
 
 ## One hand of Leduc poker
 
@@ -52,7 +52,7 @@ All four agents see the betting history of the current hand. The three main cond
 
 The genetic algorithm trained each design with three random seeds, for 12 runs and 97.92 million training hands in total. Each run produced champions at 2.04 million and 8.16 million hands. The lower-budget champion comes from an earlier checkpoint of the same run, so each pair shares its training history.
 
-At each budget and seed, we compared M0 with M1, M1-long and M2. That gives three comparisons across two budgets and three seeds, or 18 in total.
+Each memory design was compared with M0 at the same budget and seed. Three memory designs, two budgets and three seeds give 18 comparisons in total.
 
 ![From four memory designs through training and paired checkpoints to tournaments and population updates](docs/images/fig_study_design.png)
 
@@ -68,7 +68,7 @@ With equal weight on each opposing strategy, high-budget M0 ranked first in seed
 
 ![Update at which each non-CFR entrant first fell below one percent, by seed](docs/images/replicator_extinction_times.png)
 
-The experiment compares complete agent designs under a fixed hand budget. Larger tables had fewer training hands per parameter, so these three seeds cannot tell us whether the information itself was useful but hard to exploit.
+The experiment compares complete agent designs under a fixed hand budget. Larger tables had fewer training hands per parameter, so these three seeds cannot separate a lack of useful information from undertraining.
 
 [Explore the memory comparisons, payoff rankings and limitations](docs/results.md)
 
@@ -84,4 +84,4 @@ The experiment compares complete agent designs under a fixed hand budget. Larger
 
 Liu, Minqi (2026). *When Does Simplicity Survive? Memory, Training Budget, and Population Survival in Leduc Poker*. Master's thesis, Frankfurt School of Finance & Management.
 
-[Code and data](https://github.com/lmqkll/leduc-poker-thesis) · [Citation metadata](CITATION.cff) · [MIT License](LICENSE)
+[Citation metadata](CITATION.cff) · [MIT License](LICENSE)
