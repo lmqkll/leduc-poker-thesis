@@ -1,0 +1,13 @@
+# Dependencies for the Leduc poker memory/budget experiment.
+#
+# The two pinned packages determine the numerical results and match the Windows
+# environment recorded in Appendix D, Table D.2. The cross-environment check
+# reported in Appendix D was run against numpy 2.2.6 and open_spiel 1.6.11 on
+# Linux and produced bit-identical output.
+numpy==2.5.1
+open_spiel==2.0.1
+
+# Figure rendering only (the plot_*.py scripts). Not required to reproduce any
+# number reported in the thesis; the rendered figures are in figures/.
+reportlab
+pillow
