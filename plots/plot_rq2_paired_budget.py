@@ -7,19 +7,20 @@ import csv
 import math
 import pathlib
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from reportlab.lib.pagesizes import landscape
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
+
+if __package__:
+    from .plot_fonts import load_font as _font
+else:
+    from plot_fonts import load_font as _font
 
 
 WIDTH, HEIGHT = 2400, 1400
 TEXT, MUTED, GRID = "#17202A", "#5F6B76", "#DDE2E7"
 SEED_COLORS = {101: "#0072B2", 202: "#D55E00", 303: "#009E73"}
-
-
-def _font(name, size):
-    return ImageFont.truetype(str(pathlib.Path("C:/Windows/Fonts") / name), size=size)
 
 
 def render(run_id: str, output_dir: pathlib.Path):

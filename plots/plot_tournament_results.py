@@ -10,10 +10,15 @@ import argparse
 import csv
 import pathlib
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from reportlab.lib.pagesizes import landscape
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
+
+if __package__:
+    from .plot_fonts import load_font as _font
+else:
+    from plot_fonts import load_font as _font
 
 
 WIDTH = 2400
@@ -28,11 +33,6 @@ SEED_COLORS = {
     202: "#D55E00",
     303: "#009E73",
 }
-
-
-def _font(name: str, size: int):
-    path = pathlib.Path("C:/Windows/Fonts") / name
-    return ImageFont.truetype(str(path), size=size)
 
 
 def _diamond(draw, center_x: float, center_y: float, radius: int, fill: str):

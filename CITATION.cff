@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the thesis when using this research and the repository when using its code."
+title: "When Does Simplicity Survive? Leduc poker experiments and population replay"
+authors:
+  - family-names: Liu
+    given-names: Minqi
+repository-code: "https://github.com/lmqkll/leduc-poker-thesis"
+license: MIT
+preferred-citation:
+  type: thesis
+  title: "When Does Simplicity Survive? Memory, Training Budget, and Population Survival in Leduc Poker"
+  authors:
+    - family-names: Liu
+      given-names: Minqi
+  year: 2026
+  thesis-type: "Master's thesis"
+  institution:
+    name: "Frankfurt School of Finance & Management"

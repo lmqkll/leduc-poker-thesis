@@ -18,7 +18,7 @@ The replay checks mean shares and first crossings against all 30 rows in [the ar
 
 ## 2. Run the tests and a tiny training job
 
-Appendix D records Python 3.12.13, NumPy 2.5.1 and OpenSpiel 2.0.1 on Windows AMD64. Use a fresh environment compatible with those packages. ReportLab and Pillow are for the result figures.
+The original Windows environment used Python 3.12.13, NumPy 2.5.1 and OpenSpiel 2.0.1 on AMD64. Use a fresh environment compatible with those packages. ReportLab and Pillow are for the result figures.
 
 Start in the repository root. **Change into src before running the original scripts** because they import sibling modules and resolve measurement paths relative to their working directory.
 
@@ -56,13 +56,13 @@ The pilot scripts calibrate the design. The validation-schedule, random-bot best
 
 ## 4. Regenerate figures
 
-From `src`, after the full pipeline, run the relevant [plotting script](../plots/) with the same run ID. The original plotting code expects Windows fonts and writes to `src/figures/` by default.
+From `src`, after the full pipeline, run the relevant [plotting script](../plots/) with the same run ID. The scripts write to `src/figures/` by default. The [archived images](images/) use Arial. On systems without Arial the scripts try DejaVu Sans, Liberation Sans and then the Vera fonts bundled with ReportLab. Font changes may affect label spacing.
 
 ```sh
 python ../plots/plot_rq2_paired_budget.py --run-id replication01
 ```
 
-The three teaching diagrams use Matplotlib and can be drawn independently. The worked example records hand 160 from seed 303, M0 versus M1-long at the high budget. Its action sequence and history are embedded in the illustration script.
+The three teaching diagrams use Matplotlib and can be drawn independently. The worked example records hand 160 from seed 303, M1-long (Player 0) versus M0 (Player 1) at the high budget. Its action sequence and history are embedded in the illustration script.
 
 ```sh
 python -m pip install matplotlib

@@ -6,20 +6,21 @@ import argparse
 import csv
 import pathlib
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from reportlab.lib.pagesizes import landscape
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
+
+if __package__:
+    from .plot_fonts import load_font as _font
+else:
+    from plot_fonts import load_font as _font
 
 
 WIDTH, HEIGHT = 2400, 1500
 TEXT, MUTED, GRID = "#17202A", "#5F6B76", "#DDE2E7"
 PALETTE = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00"]
 SMOOTHING_WINDOW = 20
-
-
-def _font(name: str, size: int):
-    return ImageFont.truetype(str(pathlib.Path("C:/Windows/Fonts") / name), size=size)
 
 
 def _lighten(hex_color: str, factor: float = 0.72):
